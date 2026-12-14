@@ -1,0 +1,4 @@
+# Client-only bundle: replace the composer model seat with the centered two-step picker.
+- insert:
+    - id: model-picker
+      name: '@local/model-picker'

@@ -1,0 +1,44 @@
+{
+  "name": "@local/model-picker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Replaces the composer model dropdown with a centered floating picker: choose a provider first, then a model list with descriptions, prices, context, benchmark rank and local-model details.",
+  "type": "module",
+  "keywords": ["dsh", "dsh-plugin", "model-picker", "deepseek-harness"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/schicker108/dsh-model-picker.git"
+  },
+  "homepage": "https://github.com/schicker108/dsh-model-picker#readme",
+  "bugs": {
+    "url": "https://github.com/schicker108/dsh-model-picker/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "benchmarks.json",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}

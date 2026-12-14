@@ -1,0 +1,320 @@
+{
+  "source": "Artificial Analysis LLM Leaderboard (https://artificialanalysis.ai/leaderboards/models)",
+  "fetchedAt": "2026-12-14T18:33:05.953Z",
+  "metric": "Artificial Analysis Intelligence Index",
+  "higherIsBetter": true,
+  "models": {
+    "claude-fable-5-2": {
+      "rank": 1,
+      "score": 65
+    },
+    "gpt-6-3-astra": {
+      "rank": 2,
+      "score": 64
+    },
+    "gemini-4-neon": {
+      "rank": 3,
+      "score": 62
+    },
+    "gemini-4-carbon": {
+      "rank": 4,
+      "score": 60
+    },
+    "claude-opus-5-5": {
+      "rank": 5,
+      "score": 59
+    },
+    "gpt-6-2-sol": {
+      "rank": 6,
+      "score": 57
+    },
+    "claude-sonnet-5-5": {
+      "rank": 7,
+      "score": 55
+    },
+    "gemini-4-hydrogen": {
+      "rank": 8,
+      "score": 54
+    },
+    "gpt-6-1-terra": {
+      "rank": 9,
+      "score": 51
+    },
+    "gemini-4-argon": {
+      "rank": 9,
+      "score": 51
+    },
+    "muse-wonder-full": {
+      "rank": 11,
+      "score": 50
+    },
+    "minimax-m4": {
+      "rank": 12,
+      "score": 47
+    },
+    "kimi-k3-1-pro": {
+      "rank": 12,
+      "score": 47
+    },
+    "muse-wonder": {
+      "rank": 14,
+      "score": 44
+    },
+    "qwen4-max": {
+      "rank": 15,
+      "score": 43
+    },
+    "glm-5-4": {
+      "rank": 16,
+      "score": 42
+    },
+    "muse-ember-1-1": {
+      "rank": 17,
+      "score": 41
+    },
+    "step-5": {
+      "rank": 18,
+      "score": 40
+    },
+    "amazon-ergo": {
+      "rank": 19,
+      "score": 38
+    },
+    "claude-haiku-5-5": {
+      "rank": 20,
+      "score": 37
+    },
+    "grok-4-7": {
+      "rank": 21,
+      "score": 35
+    },
+    "tencent-hy4": {
+      "rank": 21,
+      "score": 35
+    },
+    "ling-3-2-flash": {
+      "rank": 23,
+      "score": 33
+    },
+    "deepseek-v4-1-flash-1017": {
+      "rank": 24,
+      "score": 32
+    },
+    "reflection-beam-2-0-pre-rl-checkpoint": {
+      "rank": 25,
+      "score": 31
+    },
+    "ernie-5-5-flash": {
+      "rank": 25,
+      "score": 31
+    },
+    "inkling-2-small": {
+      "rank": 25,
+      "score": 31
+    },
+    "nex-n3-flash-preview": {
+      "rank": 28,
+      "score": 30
+    },
+    "mimo-v2-6-pro": {
+      "rank": 28,
+      "score": 30
+    },
+    "minimax-m3-1-flash": {
+      "rank": 30,
+      "score": 29
+    },
+    "qwen3-8-flash-next": {
+      "rank": 31,
+      "score": 28
+    },
+    "joyai-vl": {
+      "rank": 31,
+      "score": 28
+    },
+    "gpt-6-luna": {
+      "rank": 31,
+      "score": 28
+    },
+    "glm-5-3-flash": {
+      "rank": 31,
+      "score": 28
+    },
+    "mimo-v2-6-flash": {
+      "rank": 35,
+      "score": 27
+    },
+    "mistral-large-4": {
+      "rank": 36,
+      "score": 26
+    },
+    "muse-spark-open": {
+      "rank": 37,
+      "score": 25
+    },
+    "qwen4-35b-a3b": {
+      "rank": 37,
+      "score": 25
+    },
+    "solar-mini-4-5": {
+      "rank": 39,
+      "score": 24
+    },
+    "tencent-hy4-flash": {
+      "rank": 39,
+      "score": 24
+    },
+    "agnes-2-5-pro-theta": {
+      "rank": 39,
+      "score": 24
+    },
+    "ling-3-2-air": {
+      "rank": 42,
+      "score": 23
+    },
+    "quasar-1-2-358b": {
+      "rank": 42,
+      "score": 23
+    },
+    "deepseek-v4-pro": {
+      "rank": 42,
+      "score": 23
+    },
+    "nanbeige4-3-33b": {
+      "rank": 45,
+      "score": 20
+    },
+    "inkling-2-mini": {
+      "rank": 45,
+      "score": 20
+    },
+    "jt-4-1-flash-236b-a21b": {
+      "rank": 47,
+      "score": 19
+    },
+    "k2-horizon-375b-a23b": {
+      "rank": 48,
+      "score": 18
+    },
+    "reflection-beam": {
+      "rank": 48,
+      "score": 18
+    },
+    "nanbeige4-3-3b": {
+      "rank": 50,
+      "score": 15
+    },
+    "solar-pro-4": {
+      "rank": 51,
+      "score": 14
+    },
+    "k2-horizon-32b": {
+      "rank": 51,
+      "score": 14
+    },
+    "k2-horizon-mova-36b-a4b": {
+      "rank": 51,
+      "score": 14
+    },
+    "apodex-1-1": {
+      "rank": 51,
+      "score": 14
+    },
+    "nemotron-3-5-super-vl": {
+      "rank": 51,
+      "score": 14
+    },
+    "inkling": {
+      "rank": 56,
+      "score": 13
+    },
+    "nemotron-3-ultra-550b-a55b": {
+      "rank": 57,
+      "score": 12
+    },
+    "gemini-3-5-flash-lite": {
+      "rank": 57,
+      "score": 12
+    },
+    "minicpm5-15b-a2-5b": {
+      "rank": 59,
+      "score": 11
+    },
+    "midm-k-3-0-pro": {
+      "rank": 59,
+      "score": 11
+    },
+    "k2-horizon-7b": {
+      "rank": 59,
+      "score": 11
+    },
+    "a-x-k2": {
+      "rank": 62,
+      "score": 9
+    },
+    "k2-horizon-3-7b": {
+      "rank": 63,
+      "score": 8
+    },
+    "k-exaone-2-0": {
+      "rank": 63,
+      "score": 8
+    },
+    "muse-glimmer": {
+      "rank": 65,
+      "score": 6
+    },
+    "command-a-plus": {
+      "rank": 65,
+      "score": 6
+    },
+    "lfm3-1-7b": {
+      "rank": 65,
+      "score": 6
+    },
+    "nemotron-3-5-lightning": {
+      "rank": 65,
+      "score": 6
+    },
+    "gemma-4-e4b": {
+      "rank": 69,
+      "score": 5
+    },
+    "mistral-medium-3-5": {
+      "rank": 69,
+      "score": 5
+    },
+    "gemma-4-31b": {
+      "rank": 71,
+      "score": 4
+    },
+    "mistral-small-4": {
+      "rank": 71,
+      "score": 4
+    },
+    "gemma-4-26b-a4b": {
+      "rank": 71,
+      "score": 4
+    },
+    "gpt-oss-120b": {
+      "rank": 71,
+      "score": 4
+    },
+    "north-mini-code": {
+      "rank": 75,
+      "score": 3
+    },
+    "k2-horizon-0-9b": {
+      "rank": 75,
+      "score": 3
+    },
+    "nvidia-nemotron-3-nano-4b": {
+      "rank": 77,
+      "score": 2
+    },
+    "lfm3-vl-2b": {
+      "rank": 77,
+      "score": 2
+    }
+  }
+}

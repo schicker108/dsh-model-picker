@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model picker",
+    "description": "Replaces the composer model dropdown with a centered floating picker: choose a provider first, then a model list with descriptions."
+  }
+}
