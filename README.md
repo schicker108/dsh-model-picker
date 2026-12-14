@@ -69,8 +69,8 @@ git+https://github.com/schicker108/dsh-model-picker.git
 ```
 
 or from a checkout next to this repo: `plugin_manager` `install_bundle` with
-`link:<path-to-checkout>`. Client-side change: hard refresh the GUI (Ctrl+Shift+R) after
-install or update.
+`link:<path-to-checkout>` (how this machine runs it). Client-side change: hard refresh
+the GUI (Ctrl+Shift+R) after install or update.
 
 The bundle is listed in the [DSH Plugin Marketplace](https://github.com/bradeGithub/DSH-Plugins-Marketplace)
 (GitHub topic [`dsh-plugin`](https://github.com/topics/dsh-plugin)).
