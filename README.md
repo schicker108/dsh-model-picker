@@ -9,7 +9,15 @@ replaces the composer's anchored model dropdown with a **centered floating dialo
 
 ![Hover card with the full information](docs/shot-3-tooltip.png)
 
+![Teamwork switch beside the picker](docs/shot-5-teamwork.png)
+
 ![Mobile layout](docs/shot-4-mobile.png)
+
+Beside the trigger sits the **agent-teamwork switch** — the toggle that used to live inside
+the shipped model menu (whose options slot a shadowing seat cannot re-host). It drives the
+same `remote.agentTeams.setEnabled` as the shipped entry, shows the same projection state,
+and turning it **off after the session already sent model requests opens the same
+confirmation** (shipped wording verbatim) before disabling.
 
 1. **Step 1 — provider**: pick the provider first (DeepSeek Account, DeepSeek, third-party
    routes…), with per-provider load failures shown as retry rows.
@@ -82,10 +90,11 @@ returns.
 
 - **Child slots are not re-hosted.** The shipped seat already declares
   `conversation.input.model.label` and `.options`, and a second declaration is refused, so
-  this seat cannot declare them. Consequences while this bundle is on: label extensions
-  such as `@local/model-hints` (price subtitle) and options-slot entries such as the
-  agent-team switch do not render in the composer. The dialog shows the catalog
-  description and badge itself. Removing the bundle restores both.
+  this seat cannot declare them. Label extensions such as `@local/model-hints` (price
+  subtitle) therefore do not render in the composer. The **agent-teamwork switch from the
+  options slot IS restored**: this bundle renders an equivalent toggle beside the trigger
+  (same remote, same projection, same confirmation flow — see above). Removing the bundle
+  restores the shipped menu and both original extensions.
 - The `/model` command popup keeps its shipped provider-grouped rendering.
 - The Settings → Models management pages are untouched.
 - Strings are English only (`en`); the locale service falls back to `en` per key.

@@ -31,6 +31,16 @@ window.__ModuleLoader__.load({
       'error.sessionInUse': 'This session is already in use, possibly by another running DSH instance. Quit other running DSH instances and try again.',
       'warning.groupLoad': '{name} failed to load: {message}',
       retry: 'Retry',
+      // Teamwork switch — wording mirrors the shipped agent-team options entry verbatim.
+      'team.label': 'Enable agent teamwork',
+      'team.description': 'Coordinate work and progress across agents with a shared task board for better results on complex tasks, with correspondingly higher token costs.',
+      'team.failed': 'Could not confirm the agent teamwork setting was saved. Try again: {message}',
+      'team.disableTitle': 'Disable agent teamwork?',
+      'team.disableDescription': 'Disabling agent teamwork during a conversation stops the use of shared task tools and team coordination instructions.',
+      'team.disableWarning': 'Disabling it may affect cache reuse, increase subsequent token usage and costs, and affect collaboration on the current task.',
+      'team.disableCancel': 'Cancel',
+      'team.disableConfirm': 'Disable',
+      'team.disableClose': 'Close',
     };
 
     const zh = {
@@ -56,6 +66,15 @@ window.__ModuleLoader__.load({
       'error.sessionInUse': '当前会话已被占用，可能是其他正在运行的 DSH 导致的，请退出其他 DSH 后重试。',
       'warning.groupLoad': '{name} 加载失败：{message}',
       retry: '重试',
+      'team.label': '启用智能体团队协作',
+      'team.description': '通过共享任务板协调多个智能体的分工与进度，复杂任务表现更佳，token 开销也相应更高。',
+      'team.failed': '无法确认智能体团队协作设置已保存，请重试：{message}',
+      'team.disableTitle': '确认停用智能体团队协作？',
+      'team.disableDescription': '对话过程中停用智能体团队协作，将停止共享任务工具和团队协调指令。',
+      'team.disableWarning': '停用后可能影响缓存复用、增加后续 token 用量与开销，并影响当前任务的协作效果。',
+      'team.disableCancel': '取消',
+      'team.disableConfirm': '确认停用',
+      'team.disableClose': '关闭',
     };
 
     const de = {
@@ -81,6 +100,15 @@ window.__ModuleLoader__.load({
       'error.sessionInUse': 'Diese Sitzung wird bereits verwendet, möglicherweise von einer anderen DSH-Instanz. Beenden Sie andere DSH-Instanzen und versuchen Sie es erneut.',
       'warning.groupLoad': '{name} konnte nicht geladen werden: {message}',
       retry: 'Erneut versuchen',
+      'team.label': 'Agentenzusammenarbeit aktivieren',
+      'team.description': 'Koordiniert die Arbeitsteilung und den Fortschritt mehrerer Agenten über eine gemeinsame Aufgabenübersicht. Erzielt bessere Ergebnisse bei komplexen Aufgaben, bei entsprechend höheren Tokenkosten.',
+      'team.failed': 'Das Speichern der Einstellung zur Agentenzusammenarbeit konnte nicht bestätigt werden. Erneut versuchen: {message}',
+      'team.disableTitle': 'Agentenzusammenarbeit deaktivieren?',
+      'team.disableDescription': 'Wenn Sie die Agentenzusammenarbeit während eines Gesprächs deaktivieren, werden die Werkzeuge für gemeinsame Aufgaben und die Anweisungen zur Teamkoordination nicht mehr verwendet.',
+      'team.disableWarning': 'Die Deaktivierung kann die Wiederverwendung des Caches beeinträchtigen, den späteren Tokenverbrauch und die Kosten erhöhen und die Zusammenarbeit bei der aktuellen Aufgabe beeinträchtigen.',
+      'team.disableCancel': 'Abbrechen',
+      'team.disableConfirm': 'Deaktivierung bestätigen',
+      'team.disableClose': 'Schließen',
     };
 
     const CSS = `
@@ -121,6 +149,15 @@ window.__ModuleLoader__.load({
 .mp-warning{background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-state-warn-label)}
 .mp-retry{border:none;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0}
 .mp-search{margin:0 0 4px}
+.mp-seatrow{display:flex;align-items:center;gap:6px;min-width:0}
+.mp-team{display:flex;align-items:center;gap:6px;flex:none;height:28px;padding:0 8px 0 4px;border-radius:var(--dsw-radius-sm)}
+.mp-team-label{font-size:11px;line-height:16px;color:var(--dsw-alias-label-caption);white-space:nowrap;user-select:none}
+.mp-confirm-text{margin:0 0 8px;font-size:13px;line-height:19px;color:var(--dsw-alias-label-secondary)}
+.mp-confirm-footer{display:flex;justify-content:flex-end;gap:8px}
+.mp-btn{padding:5px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;cursor:pointer}
+.mp-btn:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.mp-btn-primary{background:var(--dsw-alias-state-error-primary, #c94040);border-color:transparent;color:#fff}
+.mp-btn-primary:hover{filter:brightness(1.1);background:var(--dsw-alias-state-error-primary, #c94040)}
 /* Touch devices: no hover exists, so the tooltip card can never open — show the
    full description and a wrapped meta strip inline instead, and keep the search
    input at 16px so iOS Safari does not zoom-focus it (shipped-picker rule). */
@@ -203,8 +240,13 @@ window.__ModuleLoader__.load({
       .replace(/^-+|-+$/g, '')
       .replace(/-free$/, '');
 
+    // Agent-team teamwork switch next to the picker: the same remote the shipped
+    // model-menu options entry drives. Resolved lazily — without the agent-team
+    // plugin the bridge stays null and the switch simply does not render.
+    let teamBridge = null;
+
     function ModelPicker(props) {
-      const { locked, available, directory, load, select, resolveText, t } = props;
+      const { locked, available, directory, load, select, resolveText, t, setTeamMode } = props;
       const state = useSyncExternalStore(
         (fn) => directory.subscribe(fn),
         () => directory.getSnapshot(),
@@ -213,6 +255,12 @@ window.__ModuleLoader__.load({
       const [providerId, setProviderId] = useState(null);
       const [query, setQuery] = useState('');
       const [error, setError] = useState(null);
+      // Teamwork switch — all hooks sit before the availability early-return.
+      const [teamPending, setTeamPending] = useState(false);
+      const [teamConfirm, setTeamConfirm] = useState(false);
+      const useProjection = typeof props.useProjection === 'function' ? props.useProjection : null;
+      const teamMode = useProjection === null ? undefined : useProjection('agentTeam');
+      const modelSelection = useProjection === null ? undefined : useProjection('modelSelection');
       // Host-route metadata (prices, context, benchmark rank, local size/bench).
       const meta = useSyncExternalStore(metaStore.subscribe, metaStore.getSnapshot);
 
@@ -481,6 +529,26 @@ const openDialog = () => {
         }).then(settle);
       };
 
+      // Teamwork toggle — mirrors the shipped TeamModeToggle: turning it OFF after the
+      // session already sent model requests asks first (their confirmation overlay is fed
+      // by an unreachable closure, so this seat owns an equivalent dialog).
+      const applyTeam = (enabled) => {
+        setTeamConfirm(false);
+        if (typeof setTeamMode !== 'function') return;
+        setTeamPending(true);
+        setTeamMode(enabled).then(
+          (failure) => { if (failure !== null) setError(t('team.failed', { message: failure })); },
+          (err) => { setError(t('team.failed', { message: err instanceof Error ? err.message : String(err) })); },
+        ).finally(() => { setTeamPending(false); });
+      };
+      const toggleTeam = (checked) => {
+        if (!checked && modelSelection !== undefined && modelSelection !== null && modelSelection.lastUsed !== null) {
+          setTeamConfirm(true);
+          return;
+        }
+        applyTeam(checked);
+      };
+
       const pendingFor = (group, model) => state.pending !== null
         && state.pending.provider === group.id && state.pending.model === model.id;
 
@@ -653,34 +721,52 @@ const openDialog = () => {
         );
       };
 
+      const teamToggle = teamMode === undefined ? null : h(
+        'div',
+        { className: 'mp-team' },
+        h(
+          P.Tooltip,
+          { label: t('team.description'), side: 'top', delayMs: 300, maxWidth: 320, portal: true },
+          h('span', { className: 'mp-team-label' }, t('team.label')),
+        ),
+        h(P.Switch, {
+          checked: teamMode.enabled === true,
+          disabled: locked || busy || teamPending || modelSelection === undefined,
+          label: t('team.label'),
+          onChange: toggleTeam,
+        }),
+      );
+
+      const trigger = h(
+        'button',
+        {
+          type: 'button',
+          className: 'mp-trigger',
+          'aria-haspopup': 'dialog',
+          'aria-expanded': open,
+          'aria-busy': busy,
+          'aria-label': waiting || currentModel === undefined
+            ? modelLabel
+            : t('trigger.aria', { model: modelLabel }),
+          title: effortLabel === undefined ? modelLabel : `${modelLabel} · ${effortLabel}`,
+          disabled: locked,
+          onClick: openDialog,
+        },
+        h(P.IconDataOutlineRegular, { className: 'mp-trigger-icon', size: 16 }),
+        h(
+          'span',
+          { className: 'mp-trigger-label' },
+          currentModel === undefined ? modelLabel : renderName(currentGroup, currentModel, 'trigger'),
+        ),
+        effortLabel === undefined ? null : h('span', { className: 'mp-trigger-effort' }, effortLabel),
+        busy ? h(P.StateDot, { state: 'ongoing' }) : h(P.IconChevronDownOutlineRegular, { className: 'mp-chevron' }),
+      );
+
       return h(
         'div',
         { className: 'mp-root' },
         h('style', null, CSS),
-        h(
-          'button',
-          {
-            type: 'button',
-            className: 'mp-trigger',
-            'aria-haspopup': 'dialog',
-            'aria-expanded': open,
-            'aria-busy': busy,
-            'aria-label': waiting || currentModel === undefined
-              ? modelLabel
-              : t('trigger.aria', { model: modelLabel }),
-            title: effortLabel === undefined ? modelLabel : `${modelLabel} · ${effortLabel}`,
-            disabled: locked,
-            onClick: openDialog,
-          },
-          h(P.IconDataOutlineRegular, { className: 'mp-trigger-icon', size: 16 }),
-          h(
-            'span',
-            { className: 'mp-trigger-label' },
-            currentModel === undefined ? modelLabel : renderName(currentGroup, currentModel, 'trigger'),
-          ),
-          effortLabel === undefined ? null : h('span', { className: 'mp-trigger-effort' }, effortLabel),
-          busy ? h(P.StateDot, { state: 'ongoing' }) : h(P.IconChevronDownOutlineRegular, { className: 'mp-chevron' }),
-        ),
+        h('div', { className: 'mp-seatrow' }, trigger, teamToggle),
         h(
           P.Modal,
           {
@@ -692,6 +778,24 @@ const openDialog = () => {
           },
           h('div', { className: 'mp-body', ref: bodyRef, onKeyDown: onBodyKeyDown }, activeGroup === undefined ? providerStep() : modelStep(activeGroup)),
         ),
+        h(
+          P.Modal,
+          {
+            open: teamConfirm,
+            onClose: () => { setTeamConfirm(false); },
+            title: t('team.disableTitle'),
+            closeLabel: t('team.disableClose'),
+            className: 'mp-dialog',
+            footer: h(
+              'div',
+              { className: 'mp-confirm-footer' },
+              h('button', { type: 'button', className: 'mp-btn', onClick: () => { setTeamConfirm(false); } }, t('team.disableCancel')),
+              h('button', { type: 'button', className: 'mp-btn mp-btn-primary', onClick: () => { applyTeam(false); } }, t('team.disableConfirm')),
+            ),
+          },
+          h('p', { className: 'mp-confirm-text' }, t('team.disableDescription')),
+          h('p', { className: 'mp-confirm-text' }, t('team.disableWarning')),
+        ),
       );
     }
 
@@ -700,6 +804,13 @@ const openDialog = () => {
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en, de }), 'model-picker: dictionaries');
         refreshMeta();
+        // Teamwork switch beside the picker: same remote as the shipped options entry.
+        // Absent agent-team plugin → the nested inject never fires → switch stays hidden.
+        ctx.inject(['remote', 'remote.agentTeams'], (scope) => {
+          teamBridge = (sessionId, enabled) => scope.remote.agentTeams
+            .setEnabled(sessionId, enabled)
+            .then((r) => (r && r.ok ? null : String((r && r.error && r.error.message) || 'unknown error')));
+        });
         const models = ctx.modelDirectories;
         const sessions = ctx.sessions;
         ctx.slots.inject('conversation.input.model', () => ctx.slots.register({
@@ -721,6 +832,9 @@ const openDialog = () => {
               },
               resolveText: (text) => ctx.locale.resolveText(text),
               select: (selection) => (available ? directory.select(selection) : Promise.resolve(undefined)),
+              setTeamMode: (enabled) => (teamBridge
+                ? teamBridge(sessionId, enabled)
+                : Promise.resolve('agent teamwork is unavailable')),
             };
           },
         }, ModelPicker));
